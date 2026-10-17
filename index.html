@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mahmoud Ayman — AI Automation &amp; AI Engineering</title>
+<meta name="description" content="Mahmoud Ayman is an AI Automation professional and AI Engineering student building AI-powered solutions, automation workflows, and Computer Vision projects.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mahmoud Ayman — AI Automation & AI Engineering">
+<meta property="og:description" content="AI Automation professional and AI Engineering student building AI-powered solutions, automation workflows, and Computer Vision projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080808'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='30' text-anchor='middle' fill='%23fff'%3EMA%3C/text%3E%3Ccircle cx='52' cy='12' r='6' fill='%23FF2B2B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mahmoud Ayman","jobTitle":"AI Automation & AI Engineering Student"}</script>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="cur-ring" aria-hidden="true"></div>
+<input type="file" id="photoInput" accept="image/*" hidden>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Mahmoud Ayman — home">MA<i></i></a>
+    <nav aria-label="Primary">
+      <ul id="navlinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="right"><button class="theme" id="theme" type="button" aria-label="Switch to dark mode"><span aria-hidden="true">☾</span></button><a class="btn primary hide-m" href="#contact">Let's Talk →</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button></div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="home" aria-labelledby="h-name">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div>
+      <div class="badge"><i></i>Currently Building With AI</div>
+      <h1 id="h-name">Mahmoud Ayman</h1>
+      <p class="sub">I Build, Automate &amp; Experiment With AI.</p>
+      <p class="type" aria-hidden="true">I build <b id="typed"></b><span class="caret"></span></p>
+      <div class="rule"></div>
+      <p class="lead">I work with AI Automation, Computer Vision, modern AI tools, and AI Engineering concepts to turn ideas into practical digital solutions.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#projects">Explore My Work →</a>
+        <a class="btn" href="#contact">Let's Connect</a>
+        <a class="link" data-link="github" hidden target="_blank" rel="noopener">View GitHub ↗</a>
+      </div>
+    </div>
+    <div class="pf" id="pf" aria-label="Photo of Mahmoud Ayman">
+      <div class="orbit" aria-hidden="true"><i style="--cc:var(--amber)"></i><i style="--cc:var(--mint)"></i><i style="--cc:var(--violet)"></i></div>
+      <div class="pf-inner"><div class="photo-slot" id="photo"></div></div>
+      <span class="c c1"></span><span class="c c2"></span>
+      <div class="tags"><span>AI AUTOMATION</span><span>COMPUTER VISION</span><span>AI ENGINEERING</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="about" aria-labelledby="h-about">
+  <div class="wrap about">
+    <div class="txt rv">
+      <h2 id="h-about">Behind the AI.</h2>
+      <p style="margin-top:1rem">I'm Mahmoud Ayman, an AI Engineering student and AI Automation builder. I'm interested in how AI can move from models and ideas into practical systems that people can actually use.</p>
+      <p>My journey combines AI Automation, Computer Vision, AI tools, web projects, research, and continuous learning.</p>
+      <p class="big">I don't just learn about AI. I use AI to build.</p>
+    </div>
+    <div class="do rv">
+      <div class="item"><b>AI Automation</b><span>AI-powered workflows that replace repetitive work.</span></div>
+      <div class="item"><b>AI Engineering</b><span>Systems, models, and practical implementations.</span></div>
+      <div class="item"><b>Computer Vision</b><span>Object detection and vision models.</span></div>
+      <div class="item"><b>AI-Powered Development</b><span>AI tools for building, research, and problem solving.</span></div>
+      <div class="item"><b>Data</b><span>Data as part of AI and technical projects.</span></div>
+      <div class="item"><b>Web</b><span>Modern web experiences and interfaces.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="projects" aria-labelledby="h-proj">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 id="h-proj">Things I've Built.</h2></div>
+    <div class="filters" role="group" aria-label="Filter projects" id="filters">
+      <button data-f="all" aria-pressed="true">ALL</button><button data-f="ai" aria-pressed="false">AI</button><button data-f="automation" aria-pressed="false">AUTOMATION</button><button data-f="cv" aria-pressed="false">COMPUTER VISION</button><button data-f="web" aria-pressed="false">WEB</button><button data-f="research" aria-pressed="false">RESEARCH</button>
+    </div>
+    <div class="pgrid" id="pgrid">
+      <article class="proj" data-tags="ai cv" data-p="yolo" tabindex="0" role="button" aria-label="Open AI Turtle and Microplastics Detection project details">
+        <div class="vis" id="yoloVis" style="background:#0b1a2e"><div class="scan"></div><span class="stat" id="stat">&gt; ready</span><button class="runbtn" type="button" id="runYolo">▶ Run detection</button>
+          <svg class="mock" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g stroke="rgba(255,255,255,.08)"><path d="M0 40H320M0 80H320M0 120H320M80 0V160M160 0V160M240 0V160"/></g>
+            <rect x="40" y="55" width="70" height="80" rx="6" fill="#1a2f4e"/><circle cx="190" cy="85" r="30" fill="#1a2f4e"/><rect x="235" y="35" width="52" height="100" rx="6" fill="#1a2f4e"/>
+            <rect class="bx" x="34" y="49" width="82" height="92"/><rect class="bx" x="154" y="49" width="72" height="72"/><rect class="bx" x="229" y="29" width="64" height="112"/>
+            <text x="34" y="44">object</text><text x="154" y="44">object</text><text x="229" y="24">object</text>
+          </svg>
+        </div>
+        <div class="body"><span class="cat">AI FOR ENVIRONMENT</span><h3>AI Turtle &amp; Microplastics Detection</h3><p>A computer vision project using YOLOv11 to detect turtles and identify microplastics for environmental monitoring.</p><div class="chips"><span class="chip">YOLOv11</span><span class="chip">Computer Vision</span><span class="chip">Sustainability</span></div></div>
+      </article>
+      <article class="proj" data-tags="ai automation" data-p="bot" tabindex="0" role="button" aria-label="Open AI Automation Chatbot details">
+        <div class="vis" id="botVis"><button class="runbtn" type="button" id="runBot">▶ Play flow</button><div class="mini" id="mini"><button data-n="0">USER</button><span>→</span><button data-n="1">CHATBOT</button><span>→</span><button data-n="2">AI MODEL</button><span>→</span><button data-n="3">PROCESSING</button><span>→</span><button data-n="4">AUTOMATION</button><span>→</span><button data-n="5">ACTION</button></div><div class="note" id="mininote" aria-live="polite">Click a node to see what it does.</div></div>
+        <div class="body"><span class="cat">AI AUTOMATION</span><h3>Telegram Chatbot to Game Over Store</h3><p>A Telegram customer-service chatbot built with n8n, an AI Agent, Groq, memory, and booking/cancellation routing.</p><div class="chips"><span class="dash">[AI MODEL]</span><span class="dash">[AUTOMATION PLATFORM]</span></div></div>
+      </article>
+      <article class="proj" data-tags="python app" data-p="web" tabindex="0" role="button" aria-label="Open Task Management Application details">
+        <div class="vis" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#13243b,#1f6b70);color:#fff"><div style="text-align:center;padding:1.5rem"><div style="font-size:2.5rem" aria-hidden="true">☑</div><strong>MY TASKS</strong><p style="opacity:.8;margin:.4rem 0 0">Python · KivyMD</p></div></div>
+        <div class="body"><span class="cat">PYTHON DEVELOPMENT</span><h3>Task Management Application</h3><p>A Python and KivyMD application with a graphical interface for organizing and managing tasks.</p><div class="chips"><span class="chip">Python</span><span class="chip">KivyMD</span><span class="chip">GUI</span></div></div>
+      </article>
+      <article class="proj" data-tags="python" data-p="exp" tabindex="0" role="button" aria-label="Open ATM Management System details">
+        <div class="vis" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#302044,#7751a6);color:#fff"><div style="text-align:center;padding:1.5rem"><div style="font-size:2.5rem" aria-hidden="true">▣</div><strong>ATM SYSTEM</strong><p style="opacity:.8;margin:.4rem 0 0">Python · JSON</p></div></div>
+        <div class="body"><span class="cat">PYTHON DEVELOPMENT</span><h3>ATM Management System</h3><p>A Python-based ATM simulation featuring authentication, deposits, withdrawals, balance inquiries, and transaction reporting with JSON storage.</p><div class="chips"><span class="chip">Python</span><span class="chip">JSON</span><span class="chip">File Handling</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+<dialog id="modal" aria-labelledby="m-title"><div class="m-top"><span class="cat" id="m-cat"></span><h2 id="m-title"></h2><button class="m-x" id="m-x" aria-label="Close project details">×</button></div><div class="m-body" id="m-body"></div></dialog>
+
+<section id="skills" aria-labelledby="h-sk">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 id="h-sk">Skills &amp; Tools</h2><p>No percentages — each one shows where I am with it: Learning, Exploring, Working With, or Building.</p></div>
+    <h3 class="sub rv">Tools I use</h3>
+    <div class="tools rv">
+      <button class="tool" type="button" data-k="AI" data-n="ChatGPT" style="--cc:#00C48C;--cct:#080808"><span class="mg" aria-hidden="true">C</span><span><b>ChatGPT</b><small>Working With</small></span></button>
+      <button class="tool" type="button" data-k="AI" data-n="Gemini" style="--cc:#146BFF;--cct:#fff"><span class="mg" aria-hidden="true">G</span><span><b>Gemini</b><small>Working With</small></span></button>
+      <button class="tool" type="button" data-k="Computer Vision" data-n="YOLOv11" style="--cc:#FF2B2B;--cct:#fff"><span class="mg" aria-hidden="true">Y</span><span><b>YOLOv11</b><small>Building</small></span></button>
+      <button class="tool" type="button" data-k="Programming" data-n="Python" style="--cc:#FFB400;--cct:#080808"><span class="mg" aria-hidden="true">P</span><span><b>Python</b><small>Working With</small></span></button>
+      <div class="tool add"><span class="dash">[MORE TOOLS]</span></div>
+    </div>
+    <h3 class="sub rv">Skills by area</h3>
+    <ul class="legend rv" aria-label="Skill levels">
+      <li><span class="mt" data-n="1"><i></i><i></i><i></i><i></i></span>Learning</li>
+      <li><span class="mt" data-n="2"><i></i><i></i><i></i><i></i></span>Exploring</li>
+      <li><span class="mt" data-n="3"><i></i><i></i><i></i><i></i></span>Working With</li>
+      <li><span class="mt" data-n="4"><i></i><i></i><i></i><i></i></span>Building</li>
+    </ul>
+    <div class="sk rv">
+      <div class="sk-cats" role="tablist" aria-label="Skill categories" id="skcats"></div>
+      <div class="sk-panel" id="skpanel" role="tabpanel" aria-live="polite"></div>
+    </div>
+    <h3 class="sub rv" style="margin-top:2.2rem">Always learning</h3>
+    <div class="learn rv">
+      <div class="item"><small>CURRENTLY STUDYING</small><b>AI Engineering</b></div>
+      <div class="item"><small>COURSES + DEVELOPMENT</small><b>English</b></div>
+      <div class="item"><small>COURSES</small><b>Marketing</b></div>
+      <div class="item"><small>CURRENTLY LEARNING</small><b>German</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="journey" aria-labelledby="h-j">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 id="h-j">My Journey</h2></div>
+    <div class="now rv" aria-label="What I'm doing now">
+      <span><i></i><b>WORKING</b>AI Automation</span><span><i></i><b>STUDYING</b>AI Engineering</span><span><i></i><b>BUILDING</b>AI-powered solutions</span><span><i></i><b>EXPLORING</b>Computer Vision + AI Models</span>
+    </div>
+    <div class="tl" id="tl"><div class="tl-fill" id="tlfill"></div>
+      <div class="tl-i"><small>START</small><b>School / Education</b><p><span class="dash">[SCHOOL NAME]</span></p></div>
+      <div class="tl-i"><small>EXPLORE</small><b>First steps</b><p>Started exploring programming, technology, AI, and digital tools.</p></div>
+      <div class="tl-i"><small>RESEARCH</small><b>Experimenting with AI</b><p>Started experimenting with AI and researching different AI concepts and applications.</p></div>
+      <div class="tl-i"><small>COMPUTER VISION</small><b>YOLOv11 project</b><p>Built a Computer Vision project using YOLOv11 for object detection.</p></div>
+      <div class="tl-i"><small>WEB</small><b>Website projects</b><p>Built website projects and explored modern web development.</p></div>
+      <div class="tl-i"><small>AI AUTOMATION</small><b>AI-powered workflows</b><p>Started working in AI Automation and building AI-powered workflows and chatbot systems.</p></div>
+      <div class="tl-i"><small>TODAY</small><b>Still building</b><p>Studying AI Engineering while working in AI Automation and continuously building.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements" aria-labelledby="h-ach">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 id="h-ach">Achievements &amp; Certificates</h2></div>
+    <div class="box rv" style="margin-bottom:1.6rem"><h3>Achievements</h3><ul id="achList"></ul><p class="hint" id="achHint" hidden>Placeholders — add yours in config.js.</p></div>
+    <div class="certs-head rv"><h3>Certificates</h3><button class="btn" type="button" id="certPick" hidden>Preview images</button></div>
+    <div class="gallery rv" id="certGallery"></div>
+    <input type="file" id="certInput" accept="image/*" multiple hidden>
+    <p class="hint rv" id="certHint" hidden style="margin-top:.8rem;font-size:.85rem;color:var(--muted)">Placeholders — add your certificate images in config.js, or use “Preview images” to see how they'll look.</p>
+  </div>
+</section>
+<dialog id="lightbox" aria-label="Certificate viewer"><button class="lb-x" id="lbX" type="button" aria-label="Close">×</button><button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous certificate">‹</button><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button class="lb-nav next" id="lbNext" type="button" aria-label="Next certificate">›</button></dialog>
+
+<section class="contact" id="contact" aria-labelledby="h-c">
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="rv">
+      <h2 id="h-c">Let's Build Something With AI.</h2>
+      <p class="muted" style="margin-top:1rem">Have an idea, an automation problem, an AI project, or something interesting to build?</p>
+      <div class="cta-row">
+        <a class="btn" data-link="email" hidden>Email</a>
+        <a class="btn" data-link="linkedin" hidden target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" data-link="instagram" hidden target="_blank" rel="noopener">Instagram</a>
+        <a class="btn" data-link="facebook" hidden target="_blank" rel="noopener">Facebook</a>
+        <a class="btn" data-link="github" hidden target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <label for="name">Name<input id="name" name="name" autocomplete="name" required><span class="err" id="e-name"></span></label>
+      <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></label>
+      <label for="msg">Message<textarea id="msg" name="message" required></textarea><span class="err" id="e-msg"></span></label>
+      <button class="btn send" type="submit" id="send" data-state="default"><span id="send-t">SEND MESSAGE →</span></button>
+      <div class="status" id="status" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>MAHMOUD AYMAN</b><small>AI Automation • AI Engineering • Computer Vision</small></div>
+    <div class="links"><a data-link="github" hidden target="_blank" rel="noopener">GitHub</a><a data-link="linkedin" hidden target="_blank" rel="noopener">LinkedIn</a><a data-link="instagram" hidden target="_blank" rel="noopener">Instagram</a><a data-link="facebook" hidden target="_blank" rel="noopener">Facebook</a><a data-link="email" hidden>Email</a></div>
+    <small>© 2026 Mahmoud Ayman</small>
+  </div>
+</footer>
+
+<div class="ask">
+  <div class="ask-panel" id="askPanel" hidden role="dialog" aria-label="Quick answers about Mahmoud">
+    <div class="ask-head"><b>Ask about Mahmoud</b><small>Quick answers taken from this page</small></div>
+    <div class="ask-log" id="askLog" role="log" aria-live="polite"></div>
+    <div class="ask-chips" id="askChips"></div>
+  </div>
+  <button class="ask-btn" id="askBtn" type="button" aria-expanded="false" aria-controls="askPanel"><i></i>Ask about Mahmoud</button>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js" defer></script>
+</body>
+</html>
