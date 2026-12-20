@@ -22,6 +22,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mahmoud Ayman","jobTitle":"AI Automation & AI Engineering Student"}</script>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("pf-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -102,7 +103,7 @@
 
 <section class="soft" id="projects" aria-labelledby="h-proj">
   <div class="wrap">
-    <div class="sec-head rv"><h2 id="h-proj">Things I've Built.</h2></div>
+    <div class="sec-head rv"><h2 id="h-proj">Things I've Built.</h2><p>Each project is a folder. A site opens the live site, a video plays, everything else opens its own story.</p></div>
     <div class="filters" role="group" aria-label="Filter projects" id="filters">
       <button data-f="all" aria-pressed="true">ALL</button><button data-f="ai" aria-pressed="false">AI</button><button data-f="automation" aria-pressed="false">AUTOMATION</button><button data-f="cv" aria-pressed="false">COMPUTER VISION</button><button data-f="web" aria-pressed="false">WEB</button><button data-f="research" aria-pressed="false">RESEARCH</button>
     </div>
@@ -139,6 +140,7 @@
         <div class="body"><span class="cat">PYTHON DEVELOPMENT</span><h3>ATM Management System</h3><p>A Python-based ATM simulation featuring authentication, deposits, withdrawals, balance inquiries, and transaction reporting with JSON storage.</p><div class="chips"><span class="chip">Python</span><span class="chip">JSON</span><span class="chip">File Handling</span></div></div>
       </article>
     </div>
+    <div class="folder-grid" id="pf-project-folders"></div>
   </div>
 </section>
 <dialog id="modal" aria-labelledby="m-title"><div class="m-top"><span class="cat" id="m-cat"></span><h2 id="m-title"></h2><button class="m-x" id="m-x" aria-label="Close project details">×</button></div><div class="m-body" id="m-body"></div></dialog>
@@ -181,6 +183,7 @@
     <div class="sec-head rv"><h2 id="h-ach">Achievements &amp; Certificates</h2></div>
     <div class="box rv" style="margin-bottom:1.6rem"><h3>Achievements</h3><ul id="achList"></ul><p class="hint" id="achHint" hidden>Placeholders — add yours in config.js.</p></div>
     <div class="certs-head rv"><h3>Certificates</h3><button class="btn" type="button" id="certPick" hidden>Preview images</button></div>
+    <div id="pf-cert-folders"></div>
     <div class="gallery rv" id="certGallery"></div>
     <input type="file" id="certInput" accept="image/*" multiple hidden>
     <p class="hint rv" id="certHint" hidden style="margin-top:.8rem;font-size:.85rem;color:var(--muted)">Placeholders — add your certificate images in config.js, or use “Preview images” to see how they'll look.</p>
@@ -233,5 +236,6 @@
 
 <script src="config.js"></script>
 <script src="script.js" defer></script>
+<script src="folders.js" defer></script>
 </body>
 </html>
