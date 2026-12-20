@@ -358,6 +358,8 @@ footer .links a{font-weight:700;text-decoration:none;border-bottom:2px solid var
 
 /* ask widget */
 .ask{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:90;display:grid;justify-items:end;gap:.6rem}
+.ask{transition:opacity .25s ease,translate .25s ease}
+.ask.is-hidden{opacity:0;pointer-events:none;translate:0 14px}
 .ask-btn{display:inline-flex;align-items:center;gap:.55rem;padding:.7rem 1.1rem;border-radius:999px;border:0;color:#fff;font-weight:700;background:linear-gradient(100deg,var(--red),var(--violet),var(--blue),var(--red));background-size:200% 100%;animation:shift 5s linear infinite;box-shadow:0 12px 30px -10px rgba(20,107,255,.7);transition:transform .2s}
 .ask-btn:hover{transform:translateY(-3px) scale(1.04)}
 .ask-btn i{width:.5rem;height:.5rem;border-radius:50%;background:#fff;animation:pulse 1.8s infinite}

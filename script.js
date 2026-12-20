@@ -329,3 +329,9 @@ if($('#form'))$('#form').addEventListener('submit',()=>setTimeout(()=>{if($('#se
   btn.onclick=()=>toggle(panel.hidden);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){toggle(false);btn.focus()}})})();
 })();
+
+/* keep the floating ask button off the portrait on phones */
+(()=>{const ask=document.querySelector('.ask'),hero=document.getElementById('home');if(!ask)return;
+  const upd=()=>{const hide=window.innerWidth<=760 && window.scrollY < (hero?hero.offsetHeight*0.72:380);ask.classList.toggle('is-hidden',hide)};
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
