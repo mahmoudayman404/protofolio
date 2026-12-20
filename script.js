@@ -194,6 +194,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 /* contact form */
 (()=>{
   const f=$('#form'),btn=$('#send'),bt=$('#send-t'),st=$('#status');
+  if(!f||!btn||!bt){return;}
   const set=(s,t)=>{btn.dataset.state=s;bt.textContent=t};
   const bad=(id,eid,m)=>{$('#'+id).setAttribute('aria-invalid',!!m);$('#'+eid).textContent=m||'';return!m};
   f.addEventListener('submit',async e=>{
@@ -246,8 +247,9 @@ addEventListener('scroll',prog,{passive:true});prog();
 /* theme toggle */
 const tb=$('#theme');
 function applyTheme(t){document.documentElement.dataset.theme=t;tb.firstElementChild.textContent=t==='dark'?'☀':'☾';tb.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode')}
-applyTheme(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-tb.onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+let savedTheme=null;try{savedTheme=localStorage.getItem('pf-theme')}catch(e){}
+applyTheme(savedTheme==='dark'?'dark':'light');
+tb.onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(next);try{localStorage.setItem('pf-theme',next)}catch(e){}};
 
 /* name decode effect */
 (()=>{const h=$('#h-name'),t='Mahmoud Ayman';h.innerHTML=`<span class="sr">${t}</span><span aria-hidden="true" id="scr">${t}</span>`;if(RM)return;
@@ -308,7 +310,7 @@ if(FINE&&!RM){
   panel.style.setProperty('--cc',PAL[0])})();
 
 /* form success celebration */
-$('#form').addEventListener('submit',()=>setTimeout(()=>{if($('#send').dataset.state==='success'){const r=$('#send').getBoundingClientRect();burst(r.left+r.width/2,r.top,90)}},1000));
+if($('#form'))$('#form').addEventListener('submit',()=>setTimeout(()=>{if($('#send')&&$('#send').dataset.state==='success'){const r=$('#send').getBoundingClientRect();burst(r.left+r.width/2,r.top,90)}},1000));
 
 /* ask widget (scripted answers from this page's content) */
 (()=>{const btn=$('#askBtn'),panel=$('#askPanel'),log=$('#askLog'),chips=$('#askChips');

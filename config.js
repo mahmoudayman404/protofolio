@@ -5,13 +5,12 @@
 */
 
 const CONFIG = {
-  photo: "mahmoud-ayman.jpeg",
-  email: "mahmoud8385451@gmail.com",
-  github: "",
+  photo: "photo.jpg",
+  email: "mahmoud835451@gmail.com",
+  github: "https://github.com/mahmoudayman404",
   linkedin: "https://www.linkedin.com/in/mahmoud-ayamn-ba00b0387",
-  instagram: "https://instagram.com/7hod2a_ayman",
-  facebook: "https://facebook.com/ma7moudai",
-  formEndpoint: "",
+  instagram: "https://www.instagram.com/7od2a_ayman/",
+  facebook: "https://www.facebook.com/share/1F1j9hW3NX/",
 
   achievements: [
     {
@@ -94,7 +93,7 @@ const PROJECTS = {
 
     learned: "Working with an object-detection model, image data, and practical AI applications for environmental challenges.",
 
-    result: "Watch the project demonstration below. Add measured evaluation metrics here when available.",
+    result: "A working prototype: the onboard camera feeds a YOLOv11 model that flags microplastics in water, and the device switches on UV treatment based on the plastic-to-water ratio it measures. The demo video below shows it running.",
 
     video: "turtle-demo.mp4",
     videoPicker: true
@@ -180,7 +179,37 @@ const PROJECTS = {
       "JSON",
       "File Handling"
     ]
-  }
+  },
+
+  platform: {
+    cat: "EDUCATION PLATFORM",
+    title: "Mahmoud Ayman AI — School Learning Platform",
+
+    overview: "A learning platform built for the second-year AI in Data Engineering curriculum at my school: learning paths, a question bank, quizzes and unit exams, a curriculum-locked assistant, and an admin area for uploading questions.",
+
+    facts: [
+      ["Field", "EdTech"],
+      ["Curriculum", "AI in Data Engineering"],
+      ["Content", "Quizzes, unit exams & learning paths"],
+      ["Admin", "Question upload by Excel or paste"]
+    ],
+
+    problem: "Students in my class needed one place to practise the whole curriculum instead of scattered PDFs and paper quizzes.",
+
+    approach: "Built a static web app with per-unit learning paths, a large question bank, timed quizzes and unit exams, plus an admin area where questions are uploaded and the assistant is locked to curriculum content only.",
+
+    learned: "Structuring a large question bank, building exam logic, keeping an AI assistant inside a content boundary, and shipping on Cloudflare Pages.",
+
+    demo: "https://mahmoud-ayman-ai.pages.dev/",
+
+    tech: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Cloudflare Pages",
+      "AI Assistant"
+    ]
+  },
 
 };
 
@@ -192,7 +221,7 @@ const PROJECTS = {
   index.html
   config.js
   script.js
-  mahmoud-ayman.jpeg
+  photo.jpg
   turtle-demo.mp4
   hcia-ai-v4-course.png
   overview-of-ai.png
