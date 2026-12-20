@@ -5,7 +5,7 @@
 */
 
 const CONFIG = {
-  photo: "photo.jpg",
+  photo: "photo-circle.jpg",
   email: "mahmoud835451@gmail.com",
   github: "https://github.com/mahmoudayman404",
   linkedin: "https://www.linkedin.com/in/mahmoud-ayamn-ba00b0387",

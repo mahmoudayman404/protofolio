@@ -10,8 +10,7 @@
   var CERT_FOLDERS = [
     { id: 'ai',   name: 'AI',           desc: 'Courses and certificates in AI, machine learning and the technical foundations behind them.' },
     { id: 'mkt',  name: 'Marketing',    desc: 'Marketing courses and team certificates.' },
-    { id: 'comp', name: 'Competitions', desc: 'Programs and competitions I took part in.' },
-    { id: 'ev',   name: 'Events',       desc: 'Exhibitions and events.' }
+    { id: 'comp', name: 'Competitions', desc: 'Programs and competitions I took part in.' }
   ];
 
   function certGroup(cat) {
@@ -37,16 +36,9 @@
         ? items.length + ' certificate' + (items.length === 1 ? '' : 's')
         : 'Cairo ICT \u00b7 4 photos';
       var btn;
-      if (!items.length && f.id === 'ev') {
-        btn = document.createElement('a');
-        btn.href = 'https://mahmoudayman404.github.io/mahmoud-ayman-space/#events';
-        btn.target = '_blank';
-        btn.rel = 'noopener';
-      } else {
-        btn = document.createElement('button');
-        btn.type = 'button';
-        btn.addEventListener('click', function () { toggle(f, btn, items, host); });
-      }
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.addEventListener('click', function () { toggle(f, btn, items, host); });
       btn.className = 'folder folder--cover';
       btn.setAttribute('data-folder', f.id);
       if (btn.tagName === 'BUTTON') {
@@ -94,12 +86,12 @@
     } else {
       var wrap = document.createElement('div');
       wrap.className = 'pf-certs';
-      items.forEach(function (c) {
-        var a = document.createElement('a');
+      items.forEach(function (c, idx) {
+        var a = document.createElement('button');
+        a.type = 'button';
         a.className = 'pf-cert';
-        a.href = c.image;
-        a.target = '_blank';
-        a.rel = 'noopener';
+        a.setAttribute('data-i', String(idx));
+        a.setAttribute('aria-label', 'View certificate' + (c.title ? ': ' + c.title : ''));
         var img = document.createElement('img');
         img.src = c.image;
         img.alt = c.title || 'Certificate';
@@ -109,15 +101,84 @@
         var b = document.createElement('b');
         b.textContent = c.title || 'Certificate';
         var small = document.createElement('small');
-        small.textContent = 'View certificate ↗';
+        small.textContent = 'View full size';
         body.appendChild(b); body.appendChild(small);
         a.appendChild(img); a.appendChild(body);
         wrap.appendChild(a);
+      });
+      wrap.addEventListener('click', function (e) {
+        var b = e.target.closest('.pf-cert');
+        if (!b) return;
+        openCertGallery(items, parseInt(b.getAttribute('data-i'), 10) || 0);
       });
       panel.appendChild(wrap);
     }
     host.appendChild(panel);
   }
+
+  /* ---------- certificate gallery (panel photos): arrows, keys, swipe ---------- */
+  var gal = null;
+
+  function galPaint() {
+    if (!gal) return;
+    var lb = $('#lightbox'), img = $('#lbImg'), cap = $('#lbCap');
+    if (!lb || !img) return;
+    var item = gal.list[gal.i];
+    img.draggable = false;
+    img.src = item.image;
+    img.alt = item.title || 'Certificate';
+    if (cap) cap.textContent = item.title || '';
+    var many = gal.list.length > 1;
+    var prev = $('#lbPrev'), next = $('#lbNext');
+    if (prev) prev.hidden = !many;
+    if (next) next.hidden = !many;
+  }
+
+  function galStep(n) {
+    if (!gal) return;
+    gal.i = (gal.i + n + gal.list.length) % gal.list.length;
+    galPaint();
+  }
+
+  function openCertGallery(list, i) {
+    var lb = $('#lightbox');
+    if (!lb || !list.length) return;
+    gal = { list: list, i: i || 0 };
+    galPaint();
+    if (!lb.open) lb.showModal();
+  }
+
+  (function wireGallery() {
+    var lb = $('#lightbox');
+    if (!lb) return;
+    var prev = $('#lbPrev'), next = $('#lbNext');
+    if (prev) prev.addEventListener('click', function (e) {
+      if (!gal) return;
+      e.preventDefault(); e.stopImmediatePropagation(); galStep(-1);
+    }, true);
+    if (next) next.addEventListener('click', function (e) {
+      if (!gal) return;
+      e.preventDefault(); e.stopImmediatePropagation(); galStep(1);
+    }, true);
+    lb.addEventListener('keydown', function (e) {
+      if (!gal) return;
+      if (e.key === 'ArrowRight') { e.stopImmediatePropagation(); galStep(1); }
+      if (e.key === 'ArrowLeft') { e.stopImmediatePropagation(); galStep(-1); }
+    }, true);
+    var sx = null, sy = null;
+    lb.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; }, true);
+    lb.addEventListener('pointerup', function (e) {
+      if (!gal || sx === null) { sx = null; sy = null; return; }
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = null; sy = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        window.__galDragged = true;
+        e.stopImmediatePropagation();
+        galStep(dx < 0 ? 1 : -1);
+      }
+    }, true);
+    lb.addEventListener('pointercancel', function () { sx = null; sy = null; }, true);
+  })();
 
   /* ---------- projects ---------- */
   var PROJECTS = [

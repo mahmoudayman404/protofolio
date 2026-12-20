@@ -168,11 +168,16 @@ addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
     gal.innerHTML=visibleCerts.map((c,i)=>`<button type="button" class="cert" data-i="${i}" style="--cc:${C[i%C.length]}" aria-label="View certificate${c.title?': '+esc(c.title):''}"><span class="cert-type">${esc(c.category||'OTHER')}</span><img src="${esc(c.image)}" alt="${esc(c.title||'Certificate')}" loading="lazy" onerror="this.closest('.cert').classList.add('cert-missing');this.alt='Certificate image not found'"><span class="cap"><b>${esc(c.title||'Certificate')}</b><small>Click to view full size ↗</small></span></button>`).join('');
     filterHost.querySelectorAll('.cert-filter').forEach(b=>b.addEventListener('click',()=>{activeCategory=b.dataset.category;render()}));
   }
-  function openAt(i){cur=(i+visibleCerts.length)%visibleCerts.length;const c=visibleCerts[cur];if(!c)return;lbImg.src=c.image;lbImg.alt=c.title||'Certificate';lbCap.textContent=c.title||'';if(!lb.open)lb.showModal();$('#lbPrev').hidden=$('#lbNext').hidden=visibleCerts.length<2}
+  function openAt(i){cur=(i+visibleCerts.length)%visibleCerts.length;const c=visibleCerts[cur];if(!c)return;lbImg.draggable=false;lbImg.src=c.image;lbImg.alt=c.title||'Certificate';lbCap.textContent=c.title||'';if(!lb.open)lb.showModal();$('#lbPrev').hidden=$('#lbNext').hidden=visibleCerts.length<2}
   gal.addEventListener('click',e=>{const b=e.target.closest('.cert[data-i]');if(b)openAt(+b.dataset.i)});
   $('#lbX').onclick=()=>lb.close();
   $('#lbPrev').onclick=()=>openAt(cur-1);$('#lbNext').onclick=()=>openAt(cur+1);
-  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+  /* swipe / drag on touch + pointer */
+  let sx=null,sy=null,dragged=false;
+  lb.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;dragged=false});
+  lb.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=sy=null;if(Math.abs(dx)>12||Math.abs(dy)>12)dragged=true;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))openAt(cur+(dx<0?1:-1))});
+  lb.addEventListener('pointercancel',()=>{sx=sy=null});
+  lb.addEventListener('click',e=>{if(dragged||window.__galDragged){dragged=false;window.__galDragged=false;return}if(e.target===lb)lb.close()});
   lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')openAt(cur-1);if(e.key==='ArrowRight')openAt(cur+1)});
   pick.onclick=()=>input.click();
   input.addEventListener('change',()=>{const fs=[...input.files];if(!fs.length)return;certs=[];let n=0;
