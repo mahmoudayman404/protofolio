@@ -211,6 +211,36 @@ const PROJECTS = {
     ]
   },
 
+  paris: {
+    cat: "WEB DEVELOPMENT",
+    title: "PARIS Gaming & Cafe — Full Cafe Website",
+
+    overview: "A complete Arabic website for PARIS Gaming & Cafe: PlayStation, billiard and ping-pong rooms on a live timer, orders placed during the session, invoices, and an admin dashboard that follows every open session.",
+
+    facts: [
+      ["Field", "Gaming cafe operations"],
+      ["Language", "Arabic (RTL)"],
+      ["Units", "PlayStation · Billiard · Ping-pong"],
+      ["Role", "Design + build"]
+    ],
+
+    problem: "The cafe ran sessions and orders by hand: someone had to watch the clock on every room, write each order down, and add it all up when the customer wanted to leave.",
+
+    approach: "Built a single-page web app where every unit starts a timed session, orders are added to that session as they happen, and the invoice is worked out from the time played plus the order lines. An admin dashboard shows the open sessions, their orders and the invoice numbers.",
+
+    learned: "Modelling a live session with a running timer and order lines, keeping the numbers right when several rooms are open at once, and building a full Arabic RTL interface.",
+
+    result: "A working site the cafe can actually use: start a session, order during play, and settle the invoice for exactly the time played.",
+
+    tech: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "RTL Arabic"
+    ],
+
+    demo: "https://mahmoudayman404.github.io/paris-gaming-cafe/"
+  },
 };
 
 
