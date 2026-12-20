@@ -687,7 +687,7 @@ a.folder--cover { text-decoration: none; color: inherit; }
 .tracks-head h3 { font-size: 1.3rem; margin: .2rem 0 .4rem; }
 .tracks-head .lede { color: var(--muted); font-size: .95rem; }
 .tracks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem 1.4rem; margin: 1.2rem 0 2.4rem; }
-.track-block { display: grid; place-items: center; padding: .9rem 0 .3rem; border: 1px solid var(--line); border-radius: 22px; background: var(--bg); box-shadow: 0 18px 40px -32px rgba(7,17,31,.5); }
+.track-block { display: grid; place-items: center; padding: .5rem 0 .2rem; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .track-orbit { position: relative; width: 280px; height: 280px; }
 .track-core {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%;
@@ -696,7 +696,13 @@ a.folder--cover { text-decoration: none; color: inherit; }
   background: linear-gradient(140deg, rgba(20,107,255,.14), rgba(255,43,43,.1));
   border: 1px solid rgba(20,107,255,.3); color: var(--fg);
 }
-.track-tools { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.track-tools { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; animation: tt-orbit var(--orbit-dur, 44s) linear infinite; }
+.tt-in { display: grid; justify-items: center; gap: .25rem; animation: tt-counter var(--orbit-dur, 44s) linear infinite; }
+@keyframes tt-orbit { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes tt-counter { from { rotate: 0deg; } to { rotate: -360deg; } }
+.track-block:hover .track-tools, .track-block:hover .tt-in,
+.track-block:focus-within .track-tools, .track-block:focus-within .tt-in { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .track-tools, .tt-in { animation: none; } }
 .track-tools li {
   position: absolute; left: 50%; top: 50%; width: 70px; text-align: center;
   display: grid; justify-items: center; gap: .22rem;
