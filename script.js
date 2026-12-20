@@ -110,25 +110,21 @@ addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
 /* skills */
 (()=>{
-  const LV=["Learning","Exploring","Working With","Building"];
-  const C=['#FF2B2B','#146BFF','#FFB400','#00C48C','#7C4DFF'];
   const SK={
-    "AI":[["ChatGPT","Working With"],["Gemini","Working With"],["Modern AI models","Exploring"]],
-    "Automation":[["AI-powered workflows","Building"],["Chatbot systems","Building"],["Automating repetitive tasks","Working With"]],
-    "Computer Vision":[["YOLOv11","Building"],["Object detection","Exploring"]],
-    "Programming":[["Python","Working With"]],
-    "Data":[["Data within AI projects","Working With"]],
-    "Web":[["Website projects","Building"],["[WEB TECHNOLOGIES]",null]],
-    "Marketing":[["Marketing courses","Learning"]],
-    "Project Organization":[["Organizing tasks & workflows","Working With"]]
+    "AI":[["ChatGPT",1],["Gemini",1],["Modern AI models",1]],
+    "Automation":[["AI-powered workflows",1],["Chatbot systems",1],["Automating repetitive tasks",1]],
+    "Computer Vision":[["YOLOv11",1],["Object detection",1]],
+    "Programming":[["Python",1]],
+    "Data":[["Data within AI projects",1]],
+    "Web":[["Website projects",1],["HTML / CSS / JS",1]],
+    "Marketing":[["Marketing courses",1]],
+    "Project Organization":[["Organizing tasks & workflows",1]]
   };
   const keys=Object.keys(SK),cats=$('#skcats'),panel=$('#skpanel');
   function show(k){
-    const idx=keys.indexOf(k),n=SK[k].length;
     $$('button',cats).forEach(b=>{const on=b.dataset.k===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
-    panel.style.setProperty('--cc',C[idx%5]);
-    panel.innerHTML=`<div class="sk-title"><b>${esc(k)}</b><span>${n} ${n===1?'skill':'skills'}</span></div>`+
-      SK[k].map(([name,l],i)=>`<div class="sk-row" style="animation-delay:${i*.06}s"><b>${l?esc(name):`<span class="dash">${esc(name)}</span>`}</b><span class="lvl${l?'':' none'}">${l||'to add'}</span><div class="meter" role="img" aria-label="${l?l+', level '+(LV.indexOf(l)+1)+' of 4':'not set yet'}">${[0,1,2,3].map(j=>`<i class="${l&&j<=LV.indexOf(l)?'f':''}"></i>`).join('')}</div></div>`).join('');
+    panel.innerHTML=`<div class="sk-title"><b>${esc(k)}</b><span>${SK[k].length} ${SK[k].length===1?'skill':'skills'}</span></div>`+
+      `<div class="chip-cloud">`+SK[k].map(([name],i)=>`<span class="chip" style="animation-delay:${i*.05}s">${esc(name)}</span>`).join('')+`</div>`;
   }
   keys.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.k=k;
     b.innerHTML=`<span>${k}</span><span aria-hidden="true">${SK[k].length}</span>`;b.onclick=()=>show(k);cats.appendChild(b)});
@@ -185,7 +181,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   /* tools -> jump to the matching skill */
   $$('.tool[data-k]').forEach(t=>t.addEventListener('click',()=>{
     $(`#skcats button[data-k="${t.dataset.k}"]`).click();
-    const row=$$('#skpanel .sk-row').find(r=>r.textContent.includes(t.dataset.n));
+    const row=$$('#skpanel .chip').find(r=>r.textContent.includes(t.dataset.n));
     if(row){row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1700)}
     $('#skpanel').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
   }));
