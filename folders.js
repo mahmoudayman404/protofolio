@@ -32,17 +32,30 @@
 
     CERT_FOLDERS.forEach(function (f) {
       var items = all.filter(function (c) { return certGroup(c.category) === f.id; });
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'folder';
+      var cover = items.length ? items[0].image : 'cairo-ict-01.jpg';
+      var count = items.length
+        ? items.length + ' certificate' + (items.length === 1 ? '' : 's')
+        : 'Cairo ICT \u00b7 4 photos';
+      var btn;
+      if (!items.length && f.id === 'ev') {
+        btn = document.createElement('a');
+        btn.href = 'https://mahmoudayman404.github.io/mahmoud-ayman-space/#events';
+        btn.target = '_blank';
+        btn.rel = 'noopener';
+      } else {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.addEventListener('click', function () { toggle(f, btn, items, host); });
+      }
+      btn.className = 'folder folder--cover';
       btn.setAttribute('data-folder', f.id);
-      btn.setAttribute('aria-expanded', 'false');
-      btn.setAttribute('aria-controls', 'pf-panel-' + f.id);
+      if (btn.tagName === 'BUTTON') {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-controls', 'pf-panel-' + f.id);
+      }
       btn.innerHTML =
-        '<span class="folder-open" aria-hidden="true">Open</span>' +
-        '<span class="folder-shape" aria-hidden="true"><span class="folder-tab"></span><span class="folder-face"></span></span>' +
-        '<span class="folder-body"><b>' + f.name + '</b><small>' + items.length + ' certificate' + (items.length === 1 ? '' : 's') + '</small></span>';
-      btn.addEventListener('click', function () { toggle(f, btn, items, host); });
+        '<span class="folder-cover"><img src="' + cover + '" alt="" loading="lazy" decoding="async"></span>' +
+        '<span class="folder-body"><b>' + f.name + '</b><small>' + count + '</small></span>';
       grid.appendChild(btn);
     });
     host.appendChild(grid);
@@ -108,12 +121,12 @@
 
   /* ---------- projects ---------- */
   var PROJECTS = [
-    { p: 'paris',    name: 'PARIS Gaming & Cafe',      teaser: 'A live Arabic website for a gaming cafe.', kind: 'site',  href: 'https://mahmoudayman404.github.io/paris-gaming-cafe/' },
-    { p: 'platform', name: 'Mahmoud Ayman AI',         teaser: 'A learning platform for my school curriculum.', kind: 'site', href: 'https://mahmoud-ayman-ai.pages.dev/' },
-    { p: 'yolo',     name: 'Microplastic Detection Device', teaser: 'A turtle-shaped device that finds microplastics with YOLOv11.', kind: 'video' },
-    { p: 'bot',      name: 'Game Store Support Bot',   teaser: 'A Telegram support chatbot built as an n8n workflow.', kind: 'story' },
-    { p: 'exp',      name: 'ATM System',               teaser: 'A desktop banking simulation in Python.', kind: 'story' },
-    { p: 'web',      name: 'Task Manager',             teaser: 'A small desktop task app built with KivyMD.', kind: 'story' }
+    { p: 'paris',    name: 'PARIS Gaming & Cafe',      teaser: 'A live Arabic website for a gaming cafe.', kind: 'site',  href: 'https://mahmoudayman404.github.io/paris-gaming-cafe/', cover: 'paris.jpg' },
+    { p: 'platform', name: 'Mahmoud Ayman AI',         teaser: 'A learning platform for my school curriculum.', kind: 'site', href: 'https://mahmoud-ayman-ai.pages.dev/', cover: 'platform.jpg' },
+    { p: 'yolo',     name: 'Microplastic Detection Device', teaser: 'A turtle-shaped device that finds microplastics with YOLOv11.', kind: 'video', cover: 'turtle-poster.jpg' },
+    { p: 'bot',      name: 'Game Store Support Bot',   teaser: 'A Telegram support chatbot built as an n8n workflow.', kind: 'story', cover: 'game-over-telegram-workflow.png' },
+    { p: 'exp',      name: 'ATM System',               teaser: 'A desktop banking simulation in Python.', kind: 'story', label: 'ATM' },
+    { p: 'web',      name: 'Task Manager',             teaser: 'A small desktop task app built with KivyMD.', kind: 'story', label: 'TASKS' }
   ];
 
   function openProject(item) {
@@ -132,9 +145,10 @@
       btn.setAttribute('data-project', item.p);
       btn.setAttribute('data-kind', item.kind);
       btn.setAttribute('aria-label', item.name + ' — ' + (item.kind === 'site' ? 'opens the live site' : item.kind === 'video' ? 'plays the video' : 'opens its story'));
-      btn.innerHTML =
-        '<span class="folder-open" aria-hidden="true">Open</span>' +
-        '<span class="folder-shape" aria-hidden="true"><span class="folder-tab"></span><span class="folder-face"></span></span>' +
+      var cover = item.cover
+        ? '<span class="folder-cover"><img src="' + item.cover + '" alt="" loading="lazy" decoding="async"></span>'
+        : '<span class="folder-cover folder-cover--plain" aria-hidden="true"><span>' + (item.label || item.kind) + '</span></span>';
+      btn.innerHTML = cover +
         '<span class="folder-body"><b>' + item.name + '</b><small>' + item.teaser + '</small></span>' +
         '<span class="folder-kind" aria-hidden="true">' + item.kind + '</span>';
       btn.addEventListener('click', function () { openProject(item); });
