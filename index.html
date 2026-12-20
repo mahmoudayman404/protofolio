@@ -147,16 +147,26 @@
 
 <section id="skills" aria-labelledby="h-sk">
   <div class="wrap">
-    <div class="sec-head rv"><h2 id="h-sk">Skills &amp; Tools</h2><p>The tools and areas I actually work with.</p></div>
-    <h3 class="sub rv">Tools I use</h3>
+    <div class="sec-head rv"><h2 id="h-sk">Skills &amp; Tools</h2><p>The tracks I actually work in.</p></div>
+    <div class="skill-groups">
+      <div class="skill-group rv">
+        <h3>AI &amp; Machine Learning</h3>
+        <ul class="chip-cloud"><li>ML</li><li>DL</li><li>AI</li><li>LLM</li><li>Gen AI</li><li>Generative AI</li><li>Agentic AI</li><li>CV</li></ul>
+      </div>
+      <div class="skill-group rv">
+        <h3>Data &amp; Engineering</h3>
+        <ul class="chip-cloud"><li>EDA</li><li>DATABASE</li><li>AI Automation</li><li>MLOps</li><li>Backend</li></ul>
+      </div>
+    </div>
+
     <div class="tools rv">
       <button class="tool" type="button" data-k="AI" data-n="ChatGPT" style="--cc:#00C48C;--cct:#080808"><span class="mg" aria-hidden="true">C</span><span><b>ChatGPT</b></span></button>
       <button class="tool" type="button" data-k="AI" data-n="Gemini" style="--cc:#146BFF;--cct:#fff"><span class="mg" aria-hidden="true">G</span><span><b>Gemini</b></span></button>
       <button class="tool" type="button" data-k="Computer Vision" data-n="YOLOv11" style="--cc:#FF2B2B;--cct:#fff"><span class="mg" aria-hidden="true">Y</span><span><b>YOLOv11</b></span></button>
       <button class="tool" type="button" data-k="Programming" data-n="Python" style="--cc:#FFB400;--cct:#080808"><span class="mg" aria-hidden="true">P</span><span><b>Python</b></span></button>
     </div>
-    <h3 class="sub rv">Skills by area</h3>
-    <div class="sk rv">
+    
+    <div class="sk rv" hidden>
       <div class="sk-cats" role="tablist" aria-label="Skill categories" id="skcats"></div>
       <div class="sk-panel" id="skpanel" role="tabpanel" aria-live="polite"></div>
     </div>
@@ -197,13 +207,14 @@
     <div class="rv">
       <h2 id="h-c">Let's Build Something With AI.</h2>
       <p class="muted" style="margin-top:1rem">Have an idea, an automation problem, an AI project, or something interesting to build?</p>
-      <div class="cta-row">
-        <a class="btn" data-link="email" hidden>Email</a>
-        <a class="btn" data-link="linkedin" hidden target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" data-link="instagram" hidden target="_blank" rel="noopener">Instagram</a>
-        <a class="btn" data-link="facebook" hidden target="_blank" rel="noopener">Facebook</a>
-        <a class="btn" data-link="github" hidden target="_blank" rel="noopener">GitHub</a>
+      <div class="social-circles">
+        <a class="social-circle" data-link="email" data-brand="gmail" aria-label="Email Mahmoud at mahmoud835451@gmail.com" hidden><span class="sc-icon"><span class="ic ic-gmail"></span></span><span class="sc-name">Email</span></a>
+        <a class="social-circle" data-link="linkedin" data-brand="linkedin" aria-label="LinkedIn profile (opens in a new tab)" target="_blank" rel="noopener" hidden><span class="sc-icon"><span class="ic ic-linkedin"></span></span><span class="sc-name">Linkedin</span></a>
+        <a class="social-circle" data-link="instagram" data-brand="instagram" aria-label="Instagram profile (opens in a new tab)" target="_blank" rel="noopener" hidden><span class="sc-icon"><span class="ic ic-instagram"></span></span><span class="sc-name">Instagram</span></a>
+        <a class="social-circle" data-link="facebook" data-brand="facebook" aria-label="Facebook profile (opens in a new tab)" target="_blank" rel="noopener" hidden><span class="sc-icon"><span class="ic ic-facebook"></span></span><span class="sc-name">Facebook</span></a>
+        <a class="social-circle" data-link="github" data-brand="github" aria-label="GitHub profile (opens in a new tab)" target="_blank" rel="noopener" hidden><span class="sc-icon"><span class="ic ic-github"></span></span><span class="sc-name">GitHub</span></a>
       </div>
+
     </div>
     <div class="rv" style="display:flex;flex-direction:column;gap:14px">
       <p class="muted" style="margin:0">The fastest way to reach me is email or WhatsApp. Both open straight away.</p>
